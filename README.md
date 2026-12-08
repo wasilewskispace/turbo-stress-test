@@ -1,4 +1,4 @@
-# Turbo Stress Test
+# Turbo-Stress-Test Skill
 
 Turbo Stress Test throws different languages, very long texts, suspiciously short copy, right-to-left layouts and different fonts at your designs. Then it tells you what broke, why, and how to fix it before your users find out.
 
