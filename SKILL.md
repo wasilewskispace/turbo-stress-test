@@ -1,6 +1,6 @@
 ---
 name: turbo-stress-test
-description: "Stress-test product screens from Figma, staging, live URLs, or screenshots. Use for localization, currency width, bidirectional layouts, font coverage, and content extremes. Produce editable Figma comparisons or a clickable browser review with contextual design recommendations."
+description: "Stress-test product screens from Figma, staging, live URLs, or screenshots. Use for localization, currency width, bidirectional layouts, font coverage, and content extremes. Produce editable Figma comparisons, a clickable browser review, or an edge-case page inside the user's codebase with contextual design recommendations."
 ---
 
 # Turbo Stress Test
@@ -18,7 +18,7 @@ Use the following sequence internally. Ask each applicable question in its own i
 3. For prices, ask whether to use each market’s usual currency, specific currencies, or choose markets for large realistic amounts. Collect any missing currency choices separately. Honor combined language and market criteria.
 4. For direction, ask which to test: LTR, RTL, or both.
 5. For typography and content, ask whether to test font coverage, current-language content extremes, or both. For font coverage, collect missing target scripts, then separately ask whether to compare fallbacks or replacement typefaces. For content extremes, ask which fields to vary, then separately ask whether to try short values, long values, or both.
-6. Ask how to review the alternatives: editable Figma frames or a clickable browser environment.
+6. Ask how to review the alternatives: editable Figma frames, a clickable browser environment, or, when the user is working in a code project and the target is their running app or its source, an edge-case page inside the project. Put the token note in the header of the question dialog itself (the short chip or title line above the question), for example “Review format · Figma is lighter on tokens”, so it is visible before the user picks. Make it a plain statement of the tradeoff: Figma frames use fewer tokens, and the browser review uses more because the screen is rebuilt and tested in code. Do not claim exact numbers. Give each choice a short description in the dialog that states its speed: editable Figma frames are the fastest, the clickable browser preview (HTML) is second, and the edge-case page in the codebase can be the longest, depending on the framework and how the project is set up. Show the code option only when the user is working in a code project.
 
 If an answer settles a different decision, store it and return to the pending question. A dismissal, silence, or suggested default leaves that choice pending. Accept explicit delegation only for the choice delegated. Use examples from this skill as illustrations only.
 
@@ -69,6 +69,16 @@ Show the extreme case in the variant, and state the chosen behavior, maximum wid
 Verify every requested screen/scenario combination and the review controls. Distinguish observed source behavior, reproduced issues, and unverified predictions. Record the viewport and locale with each finding.
 
 Look at every variant next to its baseline before reporting. Coordinates and counts show where things moved, not whether the screen still makes sense. For each stressed screen, check that sequence, grouping, icon roles and the primary task still read correctly. Never report a pass from measurements alone. If images cannot be viewed in the session, tell the user at the start and label every result as checked from structure, not by eye.
+
+## Edge-case page in the user's codebase
+
+Offer this when the person is coding and the target is their running app, a local dev server, or the source of the screen. It replaces the hand-built reconstruction: the page renders the project's real components, so what it finds are bugs in the shipped code.
+
+1. Read the project first: framework, styling, how screens and components are organized, how i18n and direction are handled, and whether Storybook, a dev-only route folder or a test harness already exists. Reuse what exists. Ask once where the page should live if there is no clear convention. Never touch production routes, and gate the page to development builds.
+2. Build the page from the real components, fed with the same test data the intake selected: translations written as in the Build the scenarios section, short and long values, long names and prices, and direction. Put the data in one fixtures file so the team can extend it. Add controls to switch language, content extreme and direction, and keep a baseline beside the scenario.
+3. Run the check in a real browser, headless if needed: for every combination, confirm that each text stays inside its component, that nothing overlaps, and that the page does not scroll sideways. Look at screenshots of the worst cases. If no browser can run, say so and label the results as not checked by eye.
+4. Report findings as the code behavior they show, each with the file, the component and the fix described for the code itself (for example a fixed width, a single-line setting, or a mirrored property). Apply the same wording rule as elsewhere. Offer to make the fixes, and make them only when asked.
+5. Leave the page, the fixtures and a short note on how to run them in the repo. Do not commit, push or add dependencies without asking. If the person wants a published page instead, the browser review applies.
 
 ## Publish the Figma review
 
